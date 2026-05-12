@@ -1,0 +1,92 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["teacher", "student"] },
+        "profileImage": { "type": "string" },
+        "phone": { "type": "string" },
+        "points": { "type": "integer" },
+        "readingStreak": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "name"]
+    },
+    "Book": {
+      "title": "Book",
+      "description": "Library book information",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "author": { "type": "string" },
+        "category": { "type": "string" },
+        "pages": { "type": "integer" },
+        "coverImage": { "type": "string" },
+        "description": { "type": "string" },
+        "kannadaSummary": { "type": "string" },
+        "availableCopies": { "type": "integer" },
+        "totalCopies": { "type": "integer" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "author", "category"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Book issue and return records",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "bookId": { "type": "string" },
+        "bookTitle": { "type": "string" },
+        "studentName": { "type": "string" },
+        "issueDate": { "type": "string", "format": "date-time" },
+        "dueDate": { "type": "string", "format": "date-time" },
+        "returnDate": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["issued", "returned", "overdue"] }
+      },
+      "required": ["studentId", "bookId", "issueDate", "dueDate", "status"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Student reviews for books",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "bookId": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "bookId", "rating"]
+    }
+  },
+  "firestore": {
+    "users": {
+      "schema": "User",
+      "description": "Collection of user profiles"
+    },
+    "books": {
+      "schema": "Book",
+      "description": "Collection of library books"
+    },
+    "transactions": {
+      "schema": "Transaction",
+      "description": "History of book issues and returns"
+    },
+    "reviews": {
+      "schema": "Review",
+      "description": "Book reviews provided by students"
+    }
+  }
+}

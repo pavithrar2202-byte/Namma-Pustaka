@@ -1,0 +1,13 @@
+{
+  "name": "Namma-Pustaka",
+  "description": "Smart Rural Library Assistant - A modern digital library management system for students and teachers with QR scanning, real-time tracking, and offline support.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "inventory_management",
+    "role_based_access",
+    "qr_scanning",
+    "analytics"
+  ]
+}
